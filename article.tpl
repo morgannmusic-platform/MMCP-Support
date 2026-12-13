@@ -183,28 +183,19 @@
     </section>
 
     <div id="footer"></div>
-    <script>
+<script>
         document.addEventListener('DOMContentLoaded', () => {
             document.querySelectorAll('.support-article-body a[href]').forEach((link) => {
-                const href = link.getAttribute('href');
-                if (!href || href.startsWith('#')) return;
-
+                const href = link.getAttribute('href').trim();
+                if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) {
+                    return;
+                }
                 link.setAttribute('target', '_blank');
                 link.setAttribute('rel', 'noopener noreferrer');
-
-                link.addEventListener('click', (e) => {
-                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                    e.preventDefault();
-                    const win = window.open('about:blank', '_blank', 'noopener,noreferrer');
-                    if (win) {
-                        win.location.replace(link.href);
-                    } else {
-                        window.open(link.href, '_blank', 'noopener,noreferrer');
-                    }
-                });
             });
         });
     </script>
+</body>
 </body>
 </body>
 
