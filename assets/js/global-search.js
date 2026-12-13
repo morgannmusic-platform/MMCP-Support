@@ -6,26 +6,38 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
     }
 
+    if (searchInput.dataset.searchBound === 'true') {
+        return;
+    }
+    searchInput.dataset.searchBound = 'true';
+
+    const normalize = (value = '') => value
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+
     const applySearch = () => {
-        const query = searchInput.value.toLowerCase().trim();
+        const rawQuery = searchInput.value || '';
+        const query = normalize(rawQuery);
+        const terms = query ? query.split(/\s+/).filter(Boolean) : [];
         let visibleCount = 0;
 
         articleCards.forEach((card) => {
-            const title = (card.querySelector('h3')?.textContent || '').toLowerCase();
-            const desc = (card.querySelector('p')?.textContent || '').toLowerCase();
-            const keywords = (card.getAttribute('data-title') || '').toLowerCase();
-            const category = (card.getAttribute('data-category') || '').toLowerCase();
-            const matches = !query || title.includes(query) || desc.includes(query) || keywords.includes(query) || category.includes(query);
+            const title = normalize(card.querySelector('h3')?.textContent || '');
+            const desc = normalize(card.querySelector('p')?.textContent || '');
+            const keywords = normalize(card.getAttribute('data-title') || '');
+            const category = normalize(card.getAttribute('data-category') || '');
+            const fullText = `${title} ${desc} ${keywords} ${category}`;
+            const matches = !query || fullText.includes(query) || terms.every((term) => fullText.includes(term));
+
+            card.style.display = matches ? 'flex' : 'none';
+            card.style.opacity = matches ? '1' : '0';
+            card.style.transform = matches ? 'translateY(0)' : 'translateY(10px)';
 
             if (matches) {
-                card.style.display = 'flex';
-                card.style.opacity = '1';
-                card.style.transform = 'translateY(0)';
                 visibleCount += 1;
-            } else {
-                card.style.display = 'none';
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(10px)';
             }
         });
 

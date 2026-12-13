@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr">
 
 <head>
@@ -25,6 +25,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
     <script src="/assets/js/cursor.js" defer></script>
     <script src="/assets/js/accueil.js" defer></script>
+    <script src="/assets/js/global-search.js" defer></script>
 
     <title>Support | Morgann Music CP</title>
 </head>
@@ -106,6 +107,7 @@
             <div class="articles-header">
                 <h2>Centre d'aide & Articles</h2>
                 <div class="category-links" aria-label="Catégories de support">
+                    <a href="/artiste/index.html" class="category-chip">Artiste</a>
                     <a href="/sortie/index.html" class="category-chip">Sorties</a>
                     <a href="/argent/index.html" class="category-chip">Argent</a>
                     <a href="/revenus/index.html" class="category-chip">Revenus</a>
@@ -215,7 +217,7 @@
                     </div>
                     <h3>YouTube OAC</h3>
                     <p>Découvrez comment demander votre chaîne d'artiste officielle et obtenir la certification.</p>
-                    <a href="/oac.html" class="article-btn">Lire l'article</a>
+                    <a href="/artiste/oac.html" class="article-btn">Lire l'article</a>
                 </div>
 
                 <div class="article-card"
@@ -260,42 +262,6 @@
 
 
     <div id="footer"></div>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const searchInput = document.getElementById('article-search');
-            const articleCards = Array.from(document.querySelectorAll('.article-card'));
-
-            if (!searchInput || articleCards.length === 0) return;
-
-            const applySearch = () => {
-                const query = searchInput.value.toLowerCase().trim();
-                let visibleCount = 0;
-
-                articleCards.forEach(card => {
-                    const title = (card.querySelector('h3')?.textContent || '').toLowerCase();
-                    const desc = (card.querySelector('p')?.textContent || '').toLowerCase();
-                    const keywords = (card.getAttribute('data-title') || '').toLowerCase();
-                    const category = (card.getAttribute('data-category') || '').toLowerCase();
-                    const matches = !query || title.includes(query) || desc.includes(query) || keywords.includes(query) || category.includes(query);
-
-                    if (matches) {
-                        visibleCount += 1;
-                        card.style.display = 'flex';
-                        card.style.opacity = '1';
-                        card.style.transform = 'translateY(0)';
-                    } else {
-                        card.style.display = 'none';
-                        card.style.opacity = '0';
-                        card.style.transform = 'translateY(8px)';
-                    }
-                });
-            };
-
-            searchInput.addEventListener('input', applySearch);
-            applySearch();
-        });
-    </script>
 </body>
 
 </html>

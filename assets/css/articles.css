@@ -60,34 +60,34 @@
     transition: all 0.2s ease;
 }
 
-.article-btn-nav {
+.article-btn-nav,
+.article-btn {
     display: inline-flex;
     align-items: center;
-    padding: 8px 16px;
+    justify-content: center;
+    padding: 10px 18px;
     background-color: #222947;
     color: #ffffff;
     text-decoration: none;
     border-radius: 50px;
     font-size: 0.9rem;
     font-weight: 600;
-    text-decoration: none;
     transition: all 0.2s ease;
     border: 1px solid #e5e7eb;
+    box-shadow: 0 6px 18px rgba(34, 41, 71, 0.12);
 }
 
 .article-nav-buttons a {
     text-decoration: none;
     color: #ffffff;
     transition: all 0.4s ease;
-
-
 }
 
-.article-btn-nav:hover {
+.article-btn-nav:hover,
+.article-btn:hover {
     background-color: #f3f4f6;
     color: #222947;
-    border: 3px solid #222947;
-
+    border-color: #222947;
     transform: translateY(-2px);
 }
 

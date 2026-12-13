@@ -270,9 +270,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         articlesObserver.observe(articlesSection);
 
-        // --- 6. FILTRE DE RECHERCHE INTERACTIF GLOBAL ---
-        const searchInput = document.getElementById('article-search');
-        if (searchInput) {
+        if (searchInput && searchInput.dataset.searchBound !== 'true') {
+            searchInput.dataset.searchBound = 'true';
             const applySearch = () => {
                 const query = searchInput.value.toLowerCase().trim();
                 let visibleCount = 0;
@@ -287,14 +286,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (matches) {
                         visibleCount += 1;
                         card.style.display = 'flex';
-                        if (typeof gsap !== 'undefined') {
-                            gsap.to(card, { duration: 0.2, opacity: 1, scale: 1, clearProps: 'transform,opacity' });
-                        }
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
                     } else {
                         card.style.display = 'none';
-                        if (typeof gsap !== 'undefined') {
-                            gsap.set(card, { opacity: 0, scale: 0.96 });
-                        }
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(8px)';
                     }
                 });
 

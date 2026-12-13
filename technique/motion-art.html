@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description"
+        content="Créez des visuels animés pour donner plus d’impact à votre musique et convertissez-les aux normes Apple Music avec notre outil officiel.">
+    <meta name="theme-color" content="#FC8FB0">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/articles.css">
+    <script src="/assets/js/cursor.js" defer></script>
+    <title>Motion Art et visuels animés | Support Morgann Music CP</title>
+</head>
+
+<body>
+    <div id="navbar"></div>
+    <script type="module" src="/assets/navbar/navbar.js" defer></script>
+    <main class="article-page-container">
+        <nav class="article-nav-buttons">
+            <a href="/index.html" class="article-btn-nav">Accueil</a>
+            <a href="/technique/index.html" class="article-btn-nav">Technique</a>
+        </nav>
+
+        <h1>Motion Art et visuels animés</h1>
+        <p>Créez des visuels animés pour donner plus d’impact à votre musique et préparez-les facilement aux normes
+            Apple Music.</p>
+
+        <h2>1. Définir l’objectif visuel</h2>
+        <p>Le motion art doit soutenir le thème du morceau.</p>
+        <ul>
+            <li>Le mouvement doit renforcer le message.</li>
+            <li>Le visuel doit rester lisible sans son.</li>
+            <li>Gardez une cohérence avec votre univers.</li>
+        </ul>
+
+        <h2>2. Choisir les bonnes dimensions</h2>
+        <p>Le visuel animé doit être préparé selon les recommandations officielles Apple Music Motion Art :</p>
+        <ul>
+            <li><strong>Formats obligatoires :</strong> deux fichiers distincts au format <code>3840×3840</code> (1:1)
+                et <code>2048×2732</code> (3:4).</li>
+            <li><strong>Codec et conteneur :</strong> Apple ProRes 422 ou 4444 en <code>.mov</code>, sans piste audio.
+            </li>
+            <li><strong>Cadence, couleurs et durée :</strong> entre 23,976 et 30 FPS constants, espace colorimétrique
+                Rec. 709 / sRGB, pour une durée comprise entre 15 et 35 secondes.</li>
+            <li>Laissez des marges visuelles et testez la mise en page sur plusieurs écrans.</li>
+        </ul>
+
+        <h2>3. Vérifier la qualité de sortie</h2>
+        <p>Le résultat visuel doit rester propre et professionnel.</p>
+        <ul>
+            <li>Contrôlez la fluidité du mouvement et la boucle de fin.</li>
+            <li>Vérifiez la luminosité et le rendu colorimétrique.</li>
+            <li>Assurez-vous que le visuel reste parfaitement lisible sans texte superflu.</li>
+        </ul>
+
+        <h2>4. Utiliser le convertisseur officiel Morgann Music CP</h2>
+        <p>Pour vous éviter les réglages techniques complexes, nous avons créé un script Python avec interface graphique
+            qui convertit automatiquement vos deux vidéos MP4 aux normes exactes d’Apple Music (ProRes 422
+            <code>.mov</code>, 30 FPS, Rec. 709, sans audio) et les regroupe dans une archive <code>.zip</code> prête à
+            envoyer.</p>
+
+        <p>
+            <a href="https://github.com/morgannmusic-platform/motion-artwork-py/releases/tag/MMCP" target="_blank"
+                rel="noopener noreferrer" class="article-btn-nav">
+                Télécharger le script sur GitHub (Release MMCP)
+            </a>
+        </p>
+
+        <h3>Prérequis à installer sur votre ordinateur</h3>
+        <p>Avant de lancer l’outil, assurez-vous que ces deux programmes gratuits sont installés et accessibles sur
+            votre système :</p>
+        <ul>
+            <li><strong>Python 3 (avec Tkinter) :</strong> indispensable pour exécuter le script et afficher la fenêtre
+                graphique. Sous Windows, pensez à cocher <em>« Add python.exe to PATH »</em> lors de l’installation (ou
+                installez-le via <code>winget install Python.Python.3.12</code>).</li>
+            <li><strong>FFmpeg (et FFprobe) :</strong> le moteur vidéo utilisé en arrière-plan pour l’encodage Apple
+                ProRes 422 sans surcharger la mémoire RAM (installable via <code>winget install Gyan.FFmpeg</code> sur
+                Windows ou <code>brew install ffmpeg</code> sur macOS).</li>
+        </ul>
+
+        <h3>Étapes d’utilisation</h3>
+        <ol>
+            <li>Téléchargez le fichier du script depuis la <a
+                    href="https://github.com/morgannmusic-platform/motion-artwork-py/releases/tag/MMCP" target="_blank"
+                    rel="noopener noreferrer">page officielle GitHub</a>.</li>
+            <li>Double-cliquez sur le fichier <code>.pyw</code> (ou lancez-le avec <code>pythonw</code>) pour ouvrir la
+                fenêtre <strong>Apple Motion Art</strong>.</li>
+            <li>Cliquez sur <strong>1. Carré (1:1)</strong> pour importer votre vidéo carrée (entre 15 et 35 secondes).
+            </li>
+            <li>Cliquez sur <strong>2. Vertical (3:4)</strong> pour importer votre vidéo verticale (entre 15 et 35
+                secondes).</li>
+            <li>Cliquez sur <strong>Convertir et créer le ZIP</strong> : une fois l’encodage terminé, le fichier
+                <code>Apple_Motion_Artwork.zip</code> contenant vos deux <code>.mov</code> conformes est créé
+                directement dans le dossier de vos vidéos sources.</li>
+        </ol>
+
+        <h2>Articles liés</h2>
+        <ul>
+            <li><a href="/sortie/ma.html" class="article">Ma</a></li>
+            <li><a href="/technique/cover-standards.html" class="article">Cover Standards</a></li>
+            <li><a href="/artiste/apple-music-release.html" class="article">Apple Music Release</a></li>
+            <li><a href="/sortie/planning-sorties.html" class="article">Planning Sorties</a></li>
+        </ul>
+    </main>
+    <div id="footer"></div>
+</body>
+
+</html>
