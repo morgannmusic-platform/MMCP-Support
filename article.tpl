@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="{{ARTICLE_SUMMARY}}">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#FC8FB0">
+    <meta name="theme-color" content="#3B82F6">
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://support.mm-cp.uk/{{CATEGORY_SLUG}}/{{ARTICLE_SLUG}}">
@@ -32,7 +32,7 @@
             background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
-            border: 1px solid rgba(252, 143, 176, 0.35);
+            border: 1px solid rgba(59, 130, 246, 0.35);
             border-radius: 32px;
             box-shadow: 0 18px 45px rgba(0, 0, 0, 0.08);
             color: #0f172a;
@@ -51,7 +51,7 @@
         }
 
         .support-breadcrumb a {
-            color: #db2777;
+            color: #3B82F6;
             text-decoration: none;
         }
 
@@ -91,8 +91,8 @@
         }
 
         .support-article-body blockquote {
-            border-left: 4px solid #FC8FB0;
-            background: rgba(252, 143, 176, 0.12);
+            border-left: 4px solid #3B82F6;
+            background: rgba(59, 130, 246, 0.12);
             padding: 12px 18px;
             border-radius: 0 14px 14px 0;
             margin: 18px 0;
@@ -100,8 +100,8 @@
 
         .support-article-body a,
         .support-article-body a.wiki-support-link {
-            color: #db2777;
-            background: rgba(252, 143, 176, 0.15);
+            color: #3B82F6;
+            background: rgba(59, 130, 246, 0.15);
             padding: 2px 7px;
             border-radius: 6px;
             font-weight: 600;
@@ -120,6 +120,25 @@
             }
         }
     </style>
+    <style>
+    html,
+    body {
+        height: auto !important;
+        min-height: 100% !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        position: static !important;
+    }
+
+    .accueil,
+    .articles-section,
+    .articles-container,
+    .support-article-wrapper {
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+</style>
 
     <title>{{ARTICLE_TITLE}} | Support Morgann Music CP</title>
 </head>

@@ -1,30 +1,24 @@
 <link rel="stylesheet" href="/assets/navbar/navbar.css">
-<link rel="stylesheet" href="/assets/css/style.css">
 <div class="navbar">
     <div class="nav-container">
-        <a href="/index.html" class="nav-logo" aria-label="Accueil du support"><img src="/assets/img/logos/logo.png"
-                alt="Logo Morgann Music CP"></a>
+        <a href="/" class="nav-logo" aria-label="Accueil du support">
+            <img src="/assets/img/logos/logo.png" alt="">
+            <span>Support</span>
+        </a>
 
-        <div class="nav-links" id="desktop-nav-links">
-            <a href="/index.html" class="nav-item">Accueil</a>
-            <a href="/artiste/index.html" class="nav-item">Artiste</a>
-            <a href="/sortie/index.html" class="nav-item">Sorties</a>
-            <a href="/argent/index.html" class="nav-item">Argent</a>
-            <a href="/revenus/index.html" class="nav-item">Revenus</a>
-            <a href="/compte/index.html" class="nav-item">Compte</a>
-            <a href="/technique/index.html" class="nav-item">Technique</a>
-            <a href="mailto:contact@mm-cp.uk" class="nav-item">Contact</a>
-        </div>
+        <nav class="nav-links" id="desktop-nav-links" aria-label="Navigation principale">
+            <a href="/" class="nav-item">Accueil</a>
+            <a href="https://mm-cp.uk" class="nav-item" target="_blank" rel="noopener noreferrer">Morgann Music CP</a>
+            <a href="https://mm-cp.uk/portail/support/" class="nav-item">Support Artiste</a>
+        </nav>
 
-        <div class="nav-auth" id="nav-auth"></div>
-        <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false"
+            aria-controls="mobile-menu">
             <span class="hamburger"></span>
         </button>
     </div>
 </div>
 
 <div class="mobile-menu-overlay" id="mobile-menu-overlay">
-    <nav class="mobile-menu" id="mobile-menu">
-        <!-- Mobile nav links and auth links will be injected here by JS -->
-    </nav>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Navigation mobile"></nav>
 </div>

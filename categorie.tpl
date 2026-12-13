@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="Tous les articles d'aide de la catégorie {{CATEGORY_NAME}} sur le support officiel Morgann Music CP.">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#FC8FB0">
+    <meta name="theme-color" content="#3B82F6">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://support.mm-cp.uk/{{CATEGORY_SLUG}}">
@@ -24,6 +24,25 @@
     <script src="/assets/js/footer.js" defer></script>
 
     <title>{{CATEGORY_NAME}} | Support Morgann Music CP</title>
+    <style>
+    html,
+    body {
+        height: auto !important;
+        min-height: 100% !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        position: static !important;
+    }
+
+    .accueil,
+    .articles-section,
+    .articles-container,
+    .support-article-wrapper {
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+</style>
 </head>
 
 <body>

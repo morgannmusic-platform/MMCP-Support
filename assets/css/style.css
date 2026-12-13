@@ -22,3 +22,128 @@ input[type="button"],
 .clickable {
     cursor: url('../img/souris/main.png'), pointer;
 }
+
+/* Pied de page du centre d'aide */
+#footer {
+    width: 100%;
+    margin-top: auto;
+}
+
+.mmcp-footer {
+    width: 100%;
+    box-sizing: border-box;
+    background: #171d35;
+    color: #eef1fe;
+    border-top: 1px solid rgba(252, 143, 176, 0.3);
+}
+
+.mmcp-footer-inner {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 48px 0 38px;
+    display: grid;
+    grid-template-columns: minmax(220px, 1.4fr) repeat(3, minmax(150px, 1fr));
+    gap: 36px;
+}
+
+.mmcp-footer-brand,
+.mmcp-footer-col {
+    min-width: 0;
+}
+
+.mmcp-footer-brand a {
+    display: inline-flex;
+    margin-bottom: 14px;
+}
+
+.mmcp-footer-brand img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+.mmcp-footer-brand p {
+    max-width: 280px;
+    margin: 0 0 12px;
+    color: #cbd2ef;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.mmcp-footer-brand>span {
+    color: #ffacd0;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.mmcp-footer-col h4 {
+    margin: 8px 0 16px;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.mmcp-footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mmcp-footer-links li+li {
+    margin-top: 8px;
+}
+
+.mmcp-footer-links a {
+    color: #cbd2ef;
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 1.5;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.mmcp-footer-links a:hover {
+    color: #ffacd0;
+}
+
+.mmcp-footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.mmcp-footer-bottom div {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 18px 0;
+    color: #9fa8cf;
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .mmcp-footer-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mmcp-footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 560px) {
+    .mmcp-footer-inner {
+        width: min(100% - 32px, 1120px);
+        grid-template-columns: 1fr;
+        gap: 26px;
+        padding: 36px 0 30px;
+    }
+
+    .mmcp-footer-brand {
+        grid-column: auto;
+    }
+
+    .mmcp-footer-col h4 {
+        margin-top: 0;
+    }
+
+    .mmcp-footer-bottom div {
+        width: calc(100% - 32px);
+    }
+}
