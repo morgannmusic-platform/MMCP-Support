@@ -5,27 +5,537 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description"
-        content="Morgann Music CP - Label de distribution musicale indépendant fondé par Morgann Rachedi. Distribuez vos titres sur plus de 478 plateformes (Spotify, Apple Music, TikTok) avec un son haute définition Dolby Atmos et conservez 100% de vos royalties.">
+        content="Morgann Music CP - Centre d'aide et support officiel. Retrouvez tous nos guides sur la distribution musicale, les royalties, Dolby Atmos et votre compte.">
     <meta name="keywords"
-        content="distribution musicale, label indépendant, streaming, Dolby Atmos, Apple Music, Spotify, Morgann Music CP, distribution 478 plateformes, royalties artistes, distribution audio lossless">
+        content="support mmcp, aide distribution musicale, label indépendant, Dolby Atmos, Apple Music, Spotify, Morgann Music CP, royalties artistes">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <meta name="theme-color" content="#FC8FB0">
+    <meta name="theme-color" content="#3B82F6">
     <meta name="apple-mobile-web-app-capable" content="no">
 
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://mm-cp.uk/">
+    <meta property="og:url" content="https://support.mm-cp.uk/">
     <meta property="og:title" content="Support | Morgann Music CP">
-    <meta property="og:description" content="Besoins d'aide ? Voici MMCPSupport !">
-    <meta property="og:image" content="/assets/img/Banières/accueil.png">
+    <meta property="og:description"
+        content="Besoin d'aide ? Explorez la base de connaissances officielle MMCPSupport !">
+    <meta property="og:image" content="https://mm-cp.uk/assets/img/Banières/accueil.png">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:site_name" content="Morgann Music CP">
 
     <link rel="stylesheet" href="/assets/css/style.css">
     <link rel="stylesheet" href="/assets/css/accueil.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
-    <script src="/assets/js/cursor.js" defer></script>
-    <script src="/assets/js/accueil.js" defer></script>
     <script src="/assets/js/global-search.js" defer></script>
+    <script src="/assets/js/footer.js" defer></script>
+
+    <style>
+        /* ==========================================================================
+           STRUCTURE & MISE EN PAGE PROPRE DE L'ACCUEIL SUPPORT (SANS ANIMATIONS D'ENTRÉE)
+           ========================================================================== */
+        .support-home-hero {
+            width: 100%;
+            max-width: 1120px;
+            margin: 90px auto;
+            padding: 36px 20px 24px;
+            text-align: center;
+        }
+
+        .support-home-logo img {
+            height: 68px;
+            width: auto;
+            margin: 0 auto 18px;
+            display: block;
+        }
+
+        .support-home-title {
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0 0 10px;
+            letter-spacing: -0.02em;
+        }
+
+        .support-home-subtitle {
+            font-size: clamp(16px, 2.4vw, 20px);
+            color: #475569;
+            margin: 0 auto 28px;
+            max-width: 640px;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        /* Barre de recherche principale intégrée en haut */
+        .hero-search-container {
+            max-width: 640px;
+            margin: 0 auto 38px;
+            position: relative;
+        }
+
+        .hero-search-input {
+            width: 100%;
+            padding: 16px 24px;
+            border-radius: 999px;
+            border: 1px solid rgba(59, 130, 246, 0.45);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            font-size: 16px;
+            color: #0f172a;
+            box-shadow: 0 12px 32px rgba(59, 130, 246, 0.14);
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .hero-search-input:focus {
+            border-color: #2563EB;
+            box-shadow: 0 14px 36px rgba(37, 99, 235, 0.22);
+        }
+
+        /* Grille des profils */
+        .roles-section-clean {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto 44px;
+            padding: 0 20px;
+        }
+
+        .roles-section-heading {
+            text-align: center;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #64748b;
+            margin: 0 0 18px;
+        }
+
+        .roles-grid-clean {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .role-card-clean {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 26px;
+            padding: 22px 16px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+            position: relative;
+        }
+
+        .role-card-clean:hover,
+        .role-card-clean.active {
+            transform: translateY(-3px);
+            border-color: #3B82F6;
+            box-shadow: 0 14px 30px rgba(59, 130, 246, 0.22);
+        }
+
+        .role-card-clean img {
+            width: 68px;
+            height: 68px;
+            object-fit: contain;
+            margin: 0 auto 12px;
+            display: block;
+        }
+
+        .role-card-clean h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0;
+        }
+
+        .role-info-banner {
+            margin-top: 18px;
+            padding: 16px 22px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(59, 130, 246, 0.45);
+            color: #1e293b;
+            font-size: 15px;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Section Articles & Catégories */
+        .support-knowledge-section {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 10px 20px 30px;
+        }
+
+        .support-knowledge-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .support-knowledge-header h2 {
+            font-size: clamp(22px, 3.5vw, 30px);
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0 0 16px;
+        }
+
+        .category-chips-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .category-chip-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 18px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(59, 130, 246, 0.35);
+            color: #1e293b;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.18s ease;
+        }
+
+        .category-chip-btn:hover {
+            background: #3B82F6;
+            color: #ffffff;
+            border-color: #3B82F6;
+        }
+
+        .articles-grid-clean {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 22px;
+        }
+
+        .article-card-clean {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(59, 130, 246, 0.28);
+            border-radius: 28px;
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .article-card-clean:hover {
+            transform: translateY(-4px);
+            border-color: #3B82F6;
+            box-shadow: 0 16px 34px rgba(59, 130, 246, 0.18);
+        }
+
+        .article-card-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .article-card-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            background: rgba(59, 130, 246, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 7px;
+            flex-shrink: 0;
+        }
+
+        .article-card-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .article-card-cat {
+            font-size: 12px;
+            font-weight: 800;
+            color: #2563EB;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .article-card-clean h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0 0 10px;
+            line-height: 1.35;
+        }
+
+        .article-card-clean p {
+            font-size: 14px;
+            color: #475569;
+            line-height: 1.6;
+            margin: 0 0 20px;
+            flex: 1;
+        }
+
+        .article-card-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 20px;
+            border-radius: 999px;
+            background: #3B82F6;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.18s ease;
+            align-self: flex-start;
+        }
+
+        .article-card-cta:hover {
+            background: #2563EB;
+        }
+
+        .hero-search-input:focus {
+            border-color: #db2777;
+            box-shadow: 0 14px 36px rgba(219, 39, 119, 0.22);
+        }
+
+        /* Grille des profils */
+        .roles-section-clean {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto 44px;
+            padding: 0 20px;
+        }
+
+        .roles-section-heading {
+            text-align: center;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #64748b;
+            margin: 0 0 18px;
+        }
+
+        .roles-grid-clean {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .role-card-clean {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(252, 143, 176, 0.35);
+            border-radius: 26px;
+            padding: 22px 16px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+            position: relative;
+        }
+
+        .role-card-clean:hover,
+        .role-card-clean.active {
+            transform: translateY(-3px);
+            border-color: #FC8FB0;
+            box-shadow: 0 14px 30px rgba(252, 143, 176, 0.24);
+        }
+
+        .role-card-clean img {
+            width: 68px;
+            height: 68px;
+            object-fit: contain;
+            margin: 0 auto 12px;
+            display: block;
+        }
+
+        .role-card-clean h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0;
+        }
+
+        .role-info-banner {
+            margin-top: 18px;
+            padding: 16px 22px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(252, 143, 176, 0.5);
+            color: #1e293b;
+            font-size: 15px;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Section Articles & Catégories */
+        .support-knowledge-section {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 10px 20px 30px;
+        }
+
+        .support-knowledge-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .support-knowledge-header h2 {
+            font-size: clamp(22px, 3.5vw, 30px);
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0 0 16px;
+        }
+
+        .category-chips-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .category-chip-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 18px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(252, 143, 176, 0.4);
+            color: #1e293b;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.18s ease;
+        }
+
+        .category-chip-btn:hover {
+            background: #FC8FB0;
+            color: #ffffff;
+            border-color: #FC8FB0;
+        }
+
+        .articles-grid-clean {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 22px;
+        }
+
+        .article-card-clean {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(252, 143, 176, 0.32);
+            border-radius: 28px;
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .article-card-clean:hover {
+            transform: translateY(-4px);
+            border-color: #FC8FB0;
+            box-shadow: 0 16px 34px rgba(252, 143, 176, 0.2);
+        }
+
+        .article-card-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .article-card-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            background: rgba(252, 143, 176, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 7px;
+            flex-shrink: 0;
+        }
+
+        .article-card-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .article-card-cat {
+            font-size: 12px;
+            font-weight: 800;
+            color: #db2777;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .article-card-clean h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0 0 10px;
+            line-height: 1.35;
+        }
+
+        .article-card-clean p {
+            font-size: 14px;
+            color: #475569;
+            line-height: 1.6;
+            margin: 0 0 20px;
+            flex: 1;
+        }
+
+        .article-card-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 20px;
+            border-radius: 999px;
+            background: #FC8FB0;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.18s ease;
+            align-self: flex-start;
+        }
+
+        .article-card-cta:hover {
+            background: #db2777;
+        }
+
+        @media (max-width: 900px) {
+            .roles-grid-clean {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 520px) {
+            .roles-grid-clean {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 
     <title>Support | Morgann Music CP</title>
 </head>
@@ -34,234 +544,235 @@
     <div id="navbar"></div>
     <script type="module" src="/assets/navbar/navbar.js" defer></script>
 
-    <section class="accueil">
-        <div class="logo"><img src="/assets/img/logos/logo.png" alt="Logo"></div>
+    <main>
+        <!-- En-tête statique et net sans animation -->
+        <section class="support-home-hero">
+            <div class="support-home-logo">
+                <img src="/assets/img/logos/logo.png" alt="Logo Morgann Music CP">
+            </div>
 
-        <div class="titre">
-            <h1>Support MMCP</h1>
-            <p class="karaoke-text">
-                <span class="word">Besoins</span>&nbsp;<span class="word">d'aide</span>&nbsp;<span class="word">?</span>
-                <span class="word-space">&nbsp;&nbsp;</span>
-                <span class="word">Qui</span>&nbsp;<span class="word">êtes</span>&nbsp;<span
-                    class="word">vous</span>&nbsp;<span class="word">?</span>
+            <h1 class="support-home-title">Support Morgann Music CP</h1>
+            <p class="support-home-subtitle">
+                Besoin d'aide ? Trouvez immédiatement des réponses sur la distribution musicale, vos revenus, vos
+                sorties et la gestion de votre profil artiste.
             </p>
-        </div>
 
-        <section class="roles-selection-section">
-            <div class="roles-container">
+            <div class="hero-search-container">
+                <input type="text" id="article-search" class="hero-search-input"
+                    placeholder="Rechercher un article, une catégorie ou un mot-clé..." autocomplete="off">
+            </div>
+        </section>
 
-                <div class="role-card" data-info="Si vous avez un contrat signé avec Morgann Music CP.">
-                    <div class="role-image-wrapper">
-                        <img src="/assets/img/choix/artiste.png" alt="Artiste Signé">
-                        <span class="help-icon" title="Plus d'informations">?</span>
-                    </div>
+        <!-- Sélection de profil (statique, affichage instantané au clic) -->
+        <section class="roles-section-clean" aria-label="Votre profil">
+            <p class="roles-section-heading">Qui êtes-vous ?</p>
+            <div class="roles-grid-clean">
+                <div class="role-card-clean"
+                    data-info="Artiste Signé : Vous disposez d'un contrat d'artiste ou de distribution exclusif signé avec Morgann Music CP.">
+                    <img src="/assets/img/choix/artiste.png" alt="Artiste Signé">
                     <h3>Artiste Signé</h3>
                 </div>
 
-                <div class="role-card" data-info="Si vous avez un de ces abonnements : Future Légende, Starter, Pro.">
-                    <div class="role-image-wrapper">
-                        <img src="/assets/img/choix/utilisateur.png" alt="Utilisateur">
-                        <span class="help-icon" title="Plus d'informations">?</span>
-                    </div>
+                <div class="role-card-clean"
+                    data-info="Utilisateur : Vous utilisez le portail avec un abonnement Starter, Pro ou Future Légende.">
+                    <img src="/assets/img/choix/utilisateur.png" alt="Utilisateur">
                     <h3>Utilisateur</h3>
                 </div>
 
-                <div class="role-card" data-info="Si vous possédez l'abonnement &quot;Label&quot;.">
-                    <div class="role-image-wrapper">
-                        <img src="/assets/img/choix/label.png" alt="Label Distribué">
-                        <span class="help-icon" title="Plus d'informations">?</span>
-                    </div>
+                <div class="role-card-clean"
+                    data-info="Label Distribué : Vous gérez un catalogue multi-artistes avec l'abonnement Label.">
+                    <img src="/assets/img/choix/label.png" alt="Label Distribué">
                     <h3>Label Distribué</h3>
                 </div>
 
-                <div class="role-card"
-                    data-info="Si vous avez le statut Marque Blanche avec un contrat de distribution label.">
-                    <div class="role-image-wrapper">
-                        <img src="/assets/img/choix/marque-blanche.png" alt="Marque Blanche">
-                        <span class="help-icon" title="Plus d'informations">?</span>
-                    </div>
+                <div class="role-card-clean"
+                    data-info="Marque Blanche : Vous bénéficiez d'une infrastructure dédiée sous votre propre identité de label.">
+                    <img src="/assets/img/choix/marque-blanche.png" alt="Marque Blanche">
                     <h3>Marque Blanche</h3>
                 </div>
-
             </div>
 
-            <div id="role-info-display" class="role-info-display" style="display: none;"></div>
-
-
-
-            <div class="titre famille-section" style="margin-top: 50px;">
-                <p class="famille-static">
-                    Vous n'êtes pas encore dans la famille <span class="famille-q">?</span>
-                </p>
-                <p class="karaoke-text-famille">
-                    <span class="word-f">Voici</span>&nbsp;<span class="word-f">quelques</span>&nbsp;<span
-                        class="word-f">articles</span>&nbsp;<span class="word-f">qui</span>&nbsp;<span
-                        class="word-f">pourraient</span>&nbsp;<span class="word-f">vous</span>&nbsp;<span
-                        class="word-f">intéresser</span>&nbsp;<span class="word-f">!</span>
-                </p>
-            </div>
+            <div id="role-info-display" class="role-info-banner" style="display: none;"></div>
         </section>
 
-        <!-- Section des Articles de Support -->
-        <section class="articles-section">
-            <div class="articles-header">
-                <h2>Centre d'aide & Articles</h2>
-                <div class="category-links" aria-label="Catégories de support">
-                    <a href="/artiste/index.html" class="category-chip">Artiste</a>
-                    <a href="/sortie/index.html" class="category-chip">Sorties</a>
-                    <a href="/argent/index.html" class="category-chip">Argent</a>
-                    <a href="/revenus/index.html" class="category-chip">Revenus</a>
-                    <a href="/compte/index.html" class="category-chip">Compte</a>
-                    <a href="/technique/index.html" class="category-chip">Technique</a>
-                </div>
-                <div class="search-bar-wrapper">
-                    <input type="text" id="article-search"
-                        placeholder="Rechercher un article, une catégorie ou un mot-clé..." autocomplete="off">
+        <!-- Section dynamique des Catégories & Articles de Support depuis D1 -->
+        <section class="support-knowledge-section">
+            <div class="support-knowledge-header">
+                <h2>Catégories & Guides d'aide</h2>
+                <div id="dynamic-category-links" class="category-chips-bar" aria-label="Catégories de support">
+                    <!-- Les puces de catégories sont injectées dynamiquement depuis D1 -->
                 </div>
             </div>
 
-            <div class="articles-container">
-                <div class="article-card"
-                    data-title="paiement abonnement prelevement banque carte visa mastercard cb facturation argent retrait moyen paiement"
-                    data-category="argent">
-                    <div class="article-icon-wrapper">
-                        <img src="/assets/img/articles/icones/paiement.png" alt="Paiements et abonnements">
-                    </div>
-                    <h3>Paiements & Abonnements</h3>
-                    <p>Prélèvements, cartes bancaires, résiliation, changements de plan et gestion de votre facture.</p>
-                    <a href="/argent/index.html" class="article-btn">Voir les articles</a>
-                </div>
-
-                <div class="article-card"
-                    data-title="royalties revenus gains pourcentage streaming spotify apple music youtube label distribution payout argent"
-                    data-category="revenus">
-                    <div class="article-icon-wrapper">
-                        <img src="/assets/img/articles/icones/royalties.png" alt="Royalties">
-                    </div>
-                    <h3>Royalties & Revenus</h3>
-                    <p>Comprenez comment les royalties sont calculées, versées et suivies sur vos sorties.</p>
-                    <a href="/revenus/index.html" class="article-btn">Voir les articles</a>
-                </div>
-
-                <div class="article-card"
-                    data-title="dolby atmos lossless audio master haute definition son spatial apple music immersive technique"
-                    data-category="technique">
-                    <div class="article-icon-wrapper">
-                        <img src="/assets/img/articles/icones/audio.png" alt="Audio">
-                    </div>
-                    <h3>Son Haute Définition & Dolby Atmos</h3>
-                    <p>Préparez vos fichiers maîtres pour le Lossless, la qualité audio et l'immersion Dolby Atmos.</p>
-                    <a href="/technique/index.html" class="article-btn">Voir les articles</a>
-                </div>
-
-                <div class="article-card"
-                    data-title="creer sortie album ep single release date cover pochette catalogues plateforme distribution"
-                    data-category="sortie">
-                    <div class="article-icon-wrapper">
-                        <img src="/assets/img/articles/icones/creer.png" alt="Créer une sortie">
-                    </div>
-                    <h3>Créer une sortie</h3>
-                    <p>Suivez le guide complet pour publier votre morceau, album ou EP dans les règles de qualité.</p>
-                    <a href="/sortie/creer.html" class="article-btn">Lire l'article</a>
-                </div>
-
-                <div class="article-card"
-                    data-title="pochette couverture image format taille 3000x3000 square apple music spotify artwork"
-                    data-category="sortie">
-                    <div class="article-icon-wrapper">
-                        <img src="/assets/img/articles/icones/pochette.png" alt="Pochette">
-                    </div>
-                    <h3>Pochette & Formats</h3>
-                    <p>Vérifiez les dimensions, les formats et les règles visuelles demandées par les plateformes.</p>
-                    <a href="/sortie/pochette.html" class="article-btn">Lire l'article</a>
-                </div>
-
-                <div class="article-card"
-                    data-title="statut sortie live livree direct rejetee validation approuve statut release status"
-                    data-category="sortie">
-                    <div class="article-icon-wrapper">
-                        <img src="/assets/img/articles/icones/statut.png" alt="Statut de sortie">
-                    </div>
-                    <h3>Statut de sortie</h3>
-                    <p>Comprenez les différents états de votre fichier, d'une mise en ligne à un rejet éventuel.</p>
-                    <a href="/sortie/statut.html" class="article-btn">Lire l'article</a>
-                </div>
-
-                <div class="article-card"
-                    data-title="apple digital master adm lossless audio master quality apple music"
-                    data-category="technique">
-                    <div class="article-icon-wrapper">
-                        <img src="/assets/img/articles/icones/adm.png" alt="Apple Digital Master">
-                    </div>
-                    <h3>Apple Digital Master</h3>
-                    <p>Apprenez à préparer et déposer vos fichiers masters pour un rendu de qualité maximale.</p>
-                    <a href="/sortie/adm.html" class="article-btn">Lire l'article</a>
-                </div>
-
-                <div class="article-card"
-                    data-title="motion art video cover apple music animation pochete animée visual youtube"
-                    data-category="technique">
-                    <div class="article-icon-wrapper">
-                        <img src="/assets/img/articles/icones/ma.png" alt="Motion Art">
-                    </div>
-                    <h3>Motion Art & Pochettes animées</h3>
-                    <p>Créez des visuels animés et des couvertures qui captent l'attention sur Apple Music.</p>
-                    <a href="/sortie/ma.html" class="article-btn">Lire l'article</a>
-                </div>
-
-                <div class="article-card"
-                    data-title="youtube oac official artist channel chaine artiste certification youtube music"
-                    data-category="sortie">
-                    <div class="article-icon-wrapper">
-                        <img src="/assets/img/articles/icones/oac.png" alt="Official Artist Channel">
-                    </div>
-                    <h3>YouTube OAC</h3>
-                    <p>Découvrez comment demander votre chaîne d'artiste officielle et obtenir la certification.</p>
-                    <a href="/artiste/oac.html" class="article-btn">Lire l'article</a>
-                </div>
-
-                <div class="article-card"
-                    data-title="contrat artiste signe label accord account compte collaboration droits signature"
-                    data-category="compte">
-                    <div class="article-icon-wrapper">
-                        <img src="/assets/img/articles/icones/creer.png" alt="Compte et contrats">
-                    </div>
-                    <h3>Contrats & Compte</h3>
-                    <p>Renseignez votre compte, vérifiez vos accords, vos droits et les conditions de votre
-                        collaboration.</p>
-                    <a href="/compte/index.html" class="article-btn">Voir les articles</a>
-                </div>
-
-                <div class="article-card"
-                    data-title="distribution plateformes spotify apple music deezer tidal amazon qobuz youtube music"
-                    data-category="sortie">
-                    <div class="article-icon-wrapper">
-                        <img src="/assets/img/articles/icones/royalties.png" alt="Distribution globale">
-                    </div>
-                    <h3>Distribution globale</h3>
-                    <p>Guide rapide sur les plateformes de streaming, les exigences de distribution et la publication.
-                    </p>
-                    <a href="/sortie/index.html" class="article-btn">Voir les dossiers</a>
-                </div>
-
-                <div class="article-card"
-                    data-title="retour argent remboursement banque facturation souscription cancel annulation résiliation"
-                    data-category="argent">
-                    <div class="article-icon-wrapper">
-                        <img src="/assets/img/articles/icones/statut.png" alt="Retour et remboursement">
-                    </div>
-                    <h3>Retraits & Remboursements</h3>
-                    <p>Vérifiez vos retraits, diagnosez un remboursement et gérez les remboursements et annulations.</p>
-                    <a href="/argent/index.html" class="article-btn">Voir les articles</a>
+            <div id="dynamic-articles-container" class="articles-grid-clean">
+                <div class="article-card-clean" style="grid-column: 1 / -1; text-align: center;">
+                    <h3>Chargement des articles...</h3>
+                    <p>Connexion à la base de connaissances Morgann Music CP.</p>
                 </div>
             </div>
         </section>
-
-
-    </section>
-
+    </main>
 
     <div id="footer"></div>
+
+    <script>
+        (function () {
+            const API_BASE = "https://api.worker.mm-cp.uk";
+            const categoryLinksEl = document.getElementById("dynamic-category-links");
+            const articlesContainerEl = document.getElementById("dynamic-articles-container");
+            const searchInputEl = document.getElementById("article-search");
+            const roleCards = document.querySelectorAll(".role-card-clean");
+            const roleInfoDisplay = document.getElementById("role-info-display");
+
+            let allArticles = [];
+
+            // Gestion simple des cartes de profil sans animation complexe
+            roleCards.forEach(card => {
+                card.addEventListener("click", () => {
+                    const isAlreadyActive = card.classList.contains("active");
+                    roleCards.forEach(c => c.classList.remove("active"));
+
+                    if (isAlreadyActive) {
+                        roleInfoDisplay.style.display = "none";
+                        roleInfoDisplay.textContent = "";
+                    } else {
+                        card.classList.add("active");
+                        roleInfoDisplay.textContent = card.getAttribute("data-info") || "";
+                        roleInfoDisplay.style.display = "block";
+                    }
+                });
+            });
+
+            function slugify(text) {
+                return String(text || "")
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "")
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]+/g, "-")
+                    .replace(/^-+|-+$/g, "") || "general";
+            }
+
+            function escapeHtml(str) {
+                return String(str || "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;");
+            }
+
+            function stripHtml(html) {
+                const tmp = document.createElement("div");
+                tmp.innerHTML = html || "";
+                return (tmp.textContent || tmp.innerText || "").trim();
+            }
+
+            function getCategoryIcon(categoryName) {
+                const key = slugify(categoryName);
+                if (key.includes("argent") || key.includes("paiement")) return "/assets/img/articles/icones/paiement.png";
+                if (key.includes("revenu") || key.includes("royalt")) return "/assets/img/articles/icones/royalties.png";
+                if (key.includes("technique") || key.includes("audio") || key.includes("atmos")) return "/assets/img/articles/icones/audio.png";
+                if (key.includes("pochette") || key.includes("cover")) return "/assets/img/articles/icones/pochette.png";
+                if (key.includes("statut")) return "/assets/img/articles/icones/statut.png";
+                if (key.includes("artiste") || key.includes("oac")) return "/assets/img/articles/icones/oac.png";
+                return "/assets/img/articles/icones/creer.png";
+            }
+
+            function renderCategoryChips() {
+                const catMap = new Map();
+                allArticles.forEach(art => {
+                    const catName = String(art.category || "Général").trim() || "Général";
+                    const catSlug = slugify(catName);
+                    if (!catMap.has(catSlug)) {
+                        catMap.set(catSlug, { name: catName, slug: catSlug, count: 0 });
+                    }
+                    catMap.get(catSlug).count++;
+                });
+
+                const categories = Array.from(catMap.values()).sort((a, b) =>
+                    a.name.localeCompare(b.name, "fr")
+                );
+
+                categoryLinksEl.innerHTML = categories.map(cat => `
+                    <a href="/${encodeURIComponent(cat.slug)}" class="category-chip-btn">
+                        ${escapeHtml(cat.name)} <span style="opacity:0.7;">(${cat.count})</span>
+                    </a>
+                `).join("");
+            }
+
+            function renderArticlesGrid(searchQuery = "") {
+                const q = searchQuery.trim().toLowerCase();
+
+                const filtered = allArticles.filter(art => {
+                    if (!q) return true;
+                    const catName = String(art.category || "Général").trim() || "Général";
+                    const plainBody = stripHtml(art.content);
+                    const haystack = `${art.title} ${catName} ${art.summary || ""} ${plainBody}`.toLowerCase();
+                    return haystack.includes(q);
+                });
+
+                if (filtered.length === 0) {
+                    articlesContainerEl.innerHTML = `
+                        <div class="article-card-clean" style="grid-column: 1 / -1; text-align: center;">
+                            <h3>Aucun article trouvé</h3>
+                            <p>Essayez avec un autre mot-clé ou parcourez nos catégories ci-dessus.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                articlesContainerEl.innerHTML = filtered.map(art => {
+                    const catName = String(art.category || "Général").trim() || "Général";
+                    const catSlug = slugify(catName);
+                    const artSlug = art.slug || slugify(art.title);
+                    const magicUrl = `/${encodeURIComponent(catSlug)}/${encodeURIComponent(artSlug)}`;
+                    const rawText = stripHtml(art.content);
+                    const excerpt = art.summary || (rawText.length > 135 ? rawText.slice(0, 135) + "..." : rawText);
+                    const iconSrc = getCategoryIcon(catName);
+
+                    return `
+                        <article class="article-card-clean">
+                            <div>
+                                <div class="article-card-top">
+                                    <div class="article-card-icon">
+                                        <img src="${escapeHtml(iconSrc)}" alt="${escapeHtml(catName)}" onerror="this.src='/assets/img/articles/icones/creer.png'">
+                                    </div>
+                                    <span class="article-card-cat">${escapeHtml(catName)}</span>
+                                </div>
+                                <h3>${escapeHtml(art.title)}</h3>
+                                <p>${escapeHtml(excerpt)}</p>
+                            </div>
+                            <a href="${magicUrl}" class="article-card-cta">Lire l'article</a>
+                        </article>
+                    `;
+                }).join("");
+            }
+
+            async function initSupportHome() {
+                try {
+                    const response = await fetch(`${API_BASE}/api/support/articles`);
+                    if (!response.ok) throw new Error("Erreur HTTP " + response.status);
+                    const data = await response.json();
+                    allArticles = Array.isArray(data) ? data : (data.articles || []);
+                    renderCategoryChips();
+                    renderArticlesGrid("");
+                } catch (err) {
+                    console.error("Erreur chargement support D1:", err);
+                    articlesContainerEl.innerHTML = `
+                        <div class="article-card-clean" style="grid-column: 1 / -1; text-align: center;">
+                            <h3>Base de connaissances indisponible</h3>
+                            <p>Impossible de récupérer les articles pour le moment. Veuillez réessayer dans quelques instants.</p>
+                        </div>
+                    `;
+                }
+            }
+
+            searchInputEl.addEventListener("input", (e) => {
+                renderArticlesGrid(e.target.value);
+            });
+
+            initSupportHome();
+        })();
+    </script>
 </body>
 
 </html>
